@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2E8D6">
-<meta name="description" content="피클 비서실 — 다섯 자리가 모인 작은 사무실">
+<meta name="description" content="피클 비서실 — 실무 5개 팀이 모인 작은 사무실">
 <title>피클 비서실</title>
 <style>
 /* ============================================================
@@ -188,6 +188,8 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   border-radius:999px;padding:1px 6px;white-space:nowrap;letter-spacing:-.2px;
 }
 .seat.me{color:#41701F;background:#EAF4DF;border-color:#CBE3B5}
+.seat.two{white-space:normal;text-align:center;line-height:1.12;padding:2px 5px;letter-spacing:-.3px}
+.r-office .seat{font-size:clamp(6px,.78vw,9px)}
 .shelf{width:28%;aspect-ratio:1.45;background:#DFC493;border:1px solid #C3A375;border-radius:5px;padding:7%;box-shadow:0 2px 0 rgba(140,110,70,.14)}
 .shelf .books{display:flex;gap:3%;height:100%;align-items:flex-end}
 .shelf .books i{flex:1;height:100%;border-radius:1px 1px 0 0;background:#C97C6B}
@@ -497,6 +499,35 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
 }
 .memo textarea::placeholder{color:#BCAE98}
 .memo textarea:focus{outline:2px solid #CDE3B9;outline-offset:1px;border-color:#CDE3B9}
+
+/* teams */
+.team-card{scroll-margin-top:8px}
+.team-card h3 .team-no{
+  flex:0 0 auto;width:18px;height:18px;border-radius:6px;
+  background:#EAF2DF;color:#557B37;font-size:10.5px;font-weight:800;
+  display:grid;place-items:center;
+}
+.team-card .lbl{margin:8px 0 4px;font-size:10px;font-weight:800;letter-spacing:.4px;color:#A79780}
+.team-card .lbl:first-of-type{margin-top:0}
+.brief.check li{padding-left:14px}
+.brief.check li::before{
+  content:"✓";background:none;color:#8CAF6A;font-size:9.5px;font-weight:800;
+  top:0;left:0;width:12px;height:auto;line-height:1.65;
+}
+.tmemo{border-top:1px dashed #E9DBC2;margin-top:10px;padding-top:7px;display:flex;flex-direction:column;gap:5px}
+.tmemo .memo-head{gap:6px}
+.tmemo textarea{
+  width:100%;min-height:58px;border:1px solid #EADCC4;background:#FFFDF8;
+  border-radius:10px;padding:6px 8px;font:inherit;font-size:11.5px;line-height:1.6;color:#544636;
+  resize:vertical;
+}
+.tmemo textarea::placeholder{color:#C0B29C}
+.tmemo textarea:focus{outline:2px solid #CDE3B9;outline-offset:1px;border-color:#CDE3B9}
+@keyframes spot{0%,100%{box-shadow:none}25%,70%{box-shadow:0 0 0 2px #A9CE8C}}
+.card.spot{animation:spot 1.9s ease both}
+.tips li{position:relative;padding-left:11px;font-size:11px;line-height:1.6;color:#7C8069}
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tips li::before{content:"·";position:absolute;left:2px;top:0;color:#A9B291;font-weight:800}
 .panel-foot{
   flex:0 0 auto;padding:7px 12px calc(7px + env(safe-area-inset-bottom));
   border-top:1px solid #F1E7D6;display:flex;align-items:center;gap:8px;background:#FFFDF8;
@@ -595,7 +626,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
       </div>
       <div class="brand-text">
         <h1>피클 비서실</h1>
-        <p>스칸디디자인 · 다섯 자리의 작은 사무실</p>
+        <p>스칸디디자인 · 실무 5개 팀의 작은 사무실</p>
       </div>
     </div>
     <div class="clock">
@@ -674,40 +705,40 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
                role="button" tabindex="0" aria-label="오픈형 사무실 열기">
             <div class="room-tag"><span>🖥️</span>오픈형 사무실</div>
 
-            <div class="f desk" data-desk="1" data-line="1번 자리는 제 자리예요!"
-                 style="left:19%;top:25%" aria-hidden="true">
+            <div class="f desk" data-desk="1" data-line="영업·마케팅팀이에요!"
+                 style="left:19%;top:25%">
               <span class="mon"></span><span class="kbd"></span><span class="mug"></span>
             </div>
             <div class="f chair" style="left:19%;top:34%" aria-hidden="true"></div>
-            <div class="seat me" style="left:19%;top:44%">1. 피클</div>
+            <div class="seat two" style="left:19%;top:47%">영업·<br>마케팅</div>
 
-            <div class="f desk" data-desk="2" data-line="2번 자리, Q&amp;A 매니저예요!"
+            <div class="f desk" data-desk="2" data-line="웹디자인팀이에요!"
                  style="left:46%;top:25%">
               <span class="mon"></span><span class="kbd"></span><span class="mug"></span>
             </div>
             <div class="f chair" style="left:46%;top:34%" aria-hidden="true"></div>
-            <div class="seat" style="left:46%;top:40%">2. Q&amp;A 매니저</div>
+            <div class="seat" style="left:46%;top:40%">웹디자인</div>
 
-            <div class="f desk" data-desk="3" data-line="3번 자리, 홍보 디자이너예요!"
+            <div class="f desk" data-desk="3" data-line="시장조사팀이에요!"
                  style="left:73%;top:25%">
               <span class="mon"></span><span class="kbd"></span><span class="mug"></span>
             </div>
             <div class="f chair" style="left:73%;top:34%" aria-hidden="true"></div>
-            <div class="seat" style="left:73%;top:40%">3. 홍보 디자이너</div>
+            <div class="seat" style="left:73%;top:40%">시장조사</div>
 
-            <div class="f desk" data-desk="4" data-line="4번 자리, 영어 튜터예요!"
+            <div class="f desk" data-desk="4" data-line="제품 업로드팀이에요!"
                  style="left:19%;top:55%">
               <span class="mon"></span><span class="kbd"></span><span class="mug"></span>
             </div>
             <div class="f chair" style="left:19%;top:64%" aria-hidden="true"></div>
-            <div class="seat" style="left:19%;top:70%">4. 영어 튜터</div>
+            <div class="seat two" style="left:19%;top:70%">제품<br>업로드</div>
 
-            <div class="f desk" data-desk="5" data-line="5번 자리, 일정 비서예요!"
+            <div class="f desk" data-desk="5" data-line="고객상담 CS팀이에요!"
                  style="left:46%;top:55%">
               <span class="mon"></span><span class="kbd"></span><span class="mug"></span>
             </div>
             <div class="f chair" style="left:46%;top:64%" aria-hidden="true"></div>
-            <div class="seat" style="left:46%;top:70%">5. 일정 비서</div>
+            <div class="seat two" style="left:46%;top:70%">고객상담<br>CS</div>
 
             <div class="f shelf" style="left:18%;top:85%" aria-hidden="true"><div class="books"></div></div>
             <div class="f cabinet" style="left:62%;top:80%" aria-hidden="true"></div>
@@ -900,11 +931,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   }
 
   var SEED_TODOS = [
-    { text: "자사몰 문의 답변 초안 챙기기", done: false },
-    { text: "프리미엄 트리 5차 마감 안내 문구 확인", done: false },
-    { text: "배송 일정 확인해서 문의 고객께 다시 안내", done: false },
-    { text: "스레드 @scandi_lee 새 글 1개", done: false },
-    { text: "저녁 8시 문법 10문제 풀기", done: false }
+    { text: "영업·마케팅 — 프리미엄 트리 5차 마감 안내 문구", done: false },
+    { text: "웹디자인 — 실시간 QnA 메인 노출 확인", done: false },
+    { text: "시장조사 — 중국 소싱처 샘플 조건 확인", done: false },
+    { text: "제품 업로드 — 트리 5차 옵션·가격 점검", done: false },
+    { text: "고객상담 — 배송 문의는 주문·송장 확인 뒤 답변", done: false }
   ];
 
   loadStore();
@@ -1062,19 +1093,125 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
     "오늘의 수고는 오늘 안에 알아봐 주기로 해요."
   ];
 
-  function memoBlock() {
+  function memoBlock(key, title) {
+    var k = key || "";
     return '' +
       '<div class="card memo">' +
-        '<h3>📝 메모 <span class="save" data-save>' + (LS ? "자동 저장" : "임시 저장") + '</span></h3>' +
-        '<textarea data-memo placeholder="여기에 편하게 적어 두세요."></textarea>' +
+        '<h3>📝 ' + (title || "메모") + ' <span class="save" data-save>' + (LS ? "자동 저장" : "임시 저장") + '</span></h3>' +
+        '<textarea data-memo-key="' + k + '" placeholder="여기에 편하게 적어 두세요."></textarea>' +
+      '</div>';
+  }
+
+  /* ---------- 스칸디디자인 실무 5개 팀 ---------- */
+  var TEAMS = [
+    {
+      no: "1", name: "영업·마케팅팀", tag: "@scandi_lee",
+      sum: "스레드·인스타 홍보, 시즌 프로모션",
+      role: [
+        "스레드 <b>@scandi_lee</b> 글·댓글 문구, 인스타 캡션·릴스 구성",
+        "시즌 프로모션 기획 — 크리스마스, 프리미엄 트리 5차",
+        "가격·무료배송 문턱·상품 구성 같은 매출 포인트 점검"
+      ],
+      now: [
+        "<b>프리미엄 트리 5차</b> — 11월 30일까지 주문 · 160·190·220cm · 버건디 벨벳 리본 포함(조명·변환기 별도)",
+        "스레드 본문엔 가격·링크 없이, 구매처는 댓글로 안내",
+        "새 글은 리빙 디렉터 톤의 짧은 반말로"
+      ],
+      ph: "예: 다음 스레드 글 소재, 프로모션 아이디어"
+    },
+    {
+      no: "2", name: "웹디자인팀", tag: "자사몰",
+      sum: "자사몰 스킨, 상세페이지, 배너",
+      role: [
+        "자사몰 스킨·상세페이지 구성과 배너 이미지",
+        "<b>실시간 QnA</b> 챗봇 화면 다듬기",
+        "9:16 세로 사진 기준의 메인 배너 만들기"
+      ],
+      now: [
+        "실시간 QnA가 메인에서 로그인 전에도 보이는지 확인",
+        "180cm 제품을 190cm로 안내하는 높이 표기 문구 반영",
+        "고친 화면은 캡처해 두고 바뀐 점만 적기"
+      ],
+      ph: "예: 고칠 페이지 주소, 배너·문구 아이디어"
+    },
+    {
+      no: "3", name: "상품서칭·시장조사팀", tag: "시장조사",
+      sum: "국내외·중국 조사, OEM 소싱",
+      role: [
+        "국내·중국 판매처의 비슷한 상품과 가격대 조사",
+        "OEM·소싱처 후보와 최소 주문·샘플 조건 확인",
+        "다음 시즌 신상품 후보 정리"
+      ],
+      now: [
+        "<b>빈티지 엘프 트리</b> 출시 준비 — 160·190·220cm 구성",
+        "중국 소싱은 샘플·리드타임·통관 조건까지 함께 확인",
+        "후보는 가격·사이즈·사진 링크로 비교해 남겨 두기"
+      ],
+      ph: "예: 찾아볼 상품, 소싱처 후보"
+    },
+    {
+      no: "4", name: "제품 업로드팀", tag: "카페24",
+      sum: "카페24 상품 등록, 옵션·가격",
+      role: [
+        "카페24 상품 등록·수정 (상품명, 옵션, 가격)",
+        "재고·입고·출고 안내 문구 관리",
+        "상품명 키워드와 카테고리 점검"
+      ],
+      now: [
+        "프리미엄 트리 5차 옵션 — 160·190·220cm, 버건디 벨벳 리본",
+        "미니트리·탁상트리 상품명 키워드 보완 후보",
+        "품절·입고 예정 표기가 최신인지 확인"
+      ],
+      ph: "예: 올릴 상품, 고칠 옵션·가격"
+    },
+    {
+      no: "5", name: "고객상담 CS팀", tag: "응대",
+      sum: "상품 Q&A, 실시간 QnA, 배송·AS",
+      role: [
+        "상품 Q&A 답변 초안 — 배송·AS·취소·반품·스펙",
+        "<b>실시간 QnA</b> 챗봇 답변과 자주 묻는 질문 정리",
+        "배송 안내 — 고객센터 평일 13:30~16:30 · 070-4110-0071"
+      ],
+      now: [
+        "배송·취소 문의는 주문·입금·송장 상태를 확인한 뒤 답변",
+        "고객에게 나가는 답변은 등록 전에 한 번 더 확인",
+        "새로 들어온 질문은 FAQ에 계속 쌓기"
+      ],
+      ph: "예: 자주 오는 질문, 답변에 넣을 말"
+    }
+  ];
+
+  function bullets(list, check) {
+    return '<ul class="brief' + (check ? " check" : "") + '">' +
+      list.map(function (x) { return '<li>' + x + '</li>'; }).join("") +
+      '</ul>';
+  }
+
+  function teamCard(t) {
+    return '' +
+      '<div class="card team-card" data-team-card="' + t.no + '">' +
+        '<h3><span class="team-no">' + t.no + '</span>' + t.name +
+          ' <span class="tag">' + t.tag + '</span></h3>' +
+        '<p class="lbl mini">역할</p>' +
+        bullets(t.role) +
+        '<p class="lbl mini">지금 진행 · 체크 포인트</p>' +
+        bullets(t.now, true) +
+        '<div class="tmemo">' +
+          '<div class="memo-head"><span class="lbl mini" style="margin:0">메모장</span>' +
+            '<span class="save" data-save>' + (LS ? "자동 저장" : "임시 저장") + '</span></div>' +
+          '<textarea data-memo-key="team' + t.no + '" placeholder="' + t.ph + '"></textarea>' +
+        '</div>' +
       '</div>';
   }
 
   function officeBody() {
+    var index = TEAMS.map(function (t) {
+      return '<li><b>' + t.no + '</b><span><strong>' + t.name + '</strong> · ' + t.sum + '</span></li>';
+    }).join("");
     return '' +
       '<div class="card">' +
-        '<h3>🌿 오늘의 비서실 <span class="tag">11/30 기준</span></h3>' +
-        '<p class="lead">다섯 자리가 다 모였어요. 체크는 눌러서 지우고, 새 일은 아래에 적으면 돼요.</p>' +
+        '<h3>🌿 오늘의 실무실 <span class="tag">11/30 기준</span></h3>' +
+        '<p class="lead">실무 5개 팀이 다 모였어요. 팀 일은 아래에 적고, 끝나면 체크해 지워요.</p>' +
         '<ul class="todos" id="todoList"></ul>' +
         '<form class="todo-form" id="todoForm" autocomplete="off">' +
           '<input id="todoInput" type="text" maxlength="70" placeholder="할 일을 적고 Enter">' +
@@ -1082,16 +1219,16 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
         '</form>' +
       '</div>' +
       '<div class="card">' +
-        '<h3>🪑 다섯 자리</h3>' +
-        '<ul class="seats">' +
-          '<li><b>1</b><span><strong>피클</strong> · 총괄 비서 — 오늘 할 일과 브리핑</span></li>' +
-          '<li><b>2</b><span><strong>Q&amp;A 매니저</strong> · 자사몰 문의 답변 초안</span></li>' +
-          '<li><b>3</b><span><strong>홍보 디자이너</strong> · 스레드·인스타 문구와 이미지</span></li>' +
-          '<li><b>4</b><span><strong>영어 튜터</strong> · 아침 영단어, 저녁 문법</span></li>' +
-          '<li><b>5</b><span><strong>일정 비서</strong> · 가족 일정과 여행 정리</span></li>' +
-        '</ul>' +
+        '<h3>🏢 스칸디디자인 실무 5개 팀</h3>' +
+        '<ul class="seats">' + index + '</ul>' +
+        '<p class="mini">지도에서 책상을 누르면 그 팀 카드로 바로 가요.</p>' +
       '</div>' +
-      memoBlock();
+      TEAMS.map(teamCard).join("") +
+      '<div class="card tip"><ul class="tips">' +
+        '<li>메모와 체크는 이 브라우저에만 저장되고 밖으로 나가지 않아요.</li>' +
+        '<li>고객 이름·연락처·계좌 같은 개인정보는 메모에 적지 않아요.</li>' +
+        '<li>고객에게 나가는 답변은 등록 전에 꼭 한 번 확인해요.</li>' +
+      '</ul></div>';
   }
 
   function meetingBody() {
@@ -1206,7 +1343,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   }
 
   var ROOMS = {
-    office: { emoji: "🖥️", name: "오픈형 사무실", sub: "다섯 자리가 모두 모인 본진", line: "제 자리로 돌아왔어요!", body: officeBody, sx: 19, sy: 37 },
+    office: { emoji: "🖥️", name: "오픈형 사무실", sub: "실무 5개 팀이 모인 본진", line: "우리 실무실이에요!", body: officeBody, sx: 19, sy: 37 },
     meeting: { emoji: "🗣️", name: "다용도 회의실", sub: "업무 브리핑은 여기서", line: "회의실이에요. 오늘 안건 볼까요?", body: meetingBody, sx: 46, sy: 70 },
     cafe: { emoji: "☕", name: "셀프카페", sub: "한 잔 마시고 다시", line: "커피 한 잔 하고 가요!", body: cafeBody, sx: 44, sy: 62 },
     lounge: { emoji: "🛋️", name: "사랑방", sub: "가족 이야기와 느긋한 계획", line: "여기서는 마음이 느긋해져요.", body: loungeBody, sx: 52, sy: 76 },
@@ -1271,12 +1408,25 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
       var q = panelBody.querySelector("#quote");
       if (q) q.textContent = QUOTES[store.quote % QUOTES.length];
     }
-    var ta = panelBody.querySelector("[data-memo]");
+    var ta = panelBody.querySelector("[data-memo-key]");
     if (ta) {
-      ta.value = store.memo[id] || "";
+      Array.prototype.forEach.call(panelBody.querySelectorAll("[data-memo-key]"), function (el) {
+        var k = el.getAttribute("data-memo-key") || id;
+        el.value = store.memo[k] || "";
+      });
       if (!LS) {
-        var sv = panelBody.querySelector("[data-save]");
-        if (sv) sv.textContent = "이 브라우저에선 임시 저장";
+        Array.prototype.forEach.call(panelBody.querySelectorAll("[data-save]"), function (sv) {
+          sv.textContent = "이 브라우저에선 임시 저장";
+        });
+      }
+    }
+
+    if (opts.focus) {
+      var tc = panelBody.querySelector('[data-team-card="' + opts.focus + '"]');
+      if (tc) {
+        panelBody.scrollTop = tc.offsetTop - panelBody.offsetTop - 6;
+        tc.classList.add("spot");
+        window.setTimeout(function () { tc.classList.remove("spot"); }, 2000);
       }
     }
 
@@ -1373,14 +1523,15 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   var memoDebounce = null;
   panelBody.addEventListener("input", function (e) {
     var ta = e.target;
-    if (!ta || !ta.matches("[data-memo]") || !currentRoom) return;
+    if (!ta || !ta.matches("[data-memo-key]") || !currentRoom) return;
     var text = ta.value;
-    var roomId = currentRoom;
+    var memoKey = ta.getAttribute("data-memo-key") || currentRoom;
     window.clearTimeout(memoDebounce);
     memoDebounce = window.setTimeout(function () {
-      store.memo[roomId] = text;
+      store.memo[memoKey] = text;
       var ok = saveStore();
-      var sv = panelBody.querySelector("[data-save]");
+      var box = ta.closest(".memo, .tmemo");
+      var sv = box ? box.querySelector("[data-save]") : null;
       if (sv) {
         sv.textContent = ok ? "저장됨 ✓" : "임시 저장";
         sv.classList.toggle("ok", ok);
@@ -1399,8 +1550,9 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
     if (!window.confirm(msg)) return;
     store.memo = {};
     saveStore();
-    var ta = panelBody.querySelector("[data-memo]");
-    if (ta) ta.value = "";
+    Array.prototype.forEach.call(panelBody.querySelectorAll("[data-memo-key]"), function (el) {
+      el.value = "";
+    });
     wipeBtn.textContent = "지웠어요";
     window.setTimeout(function () { wipeBtn.textContent = "메모 전체 지우기"; }, 1600);
   });
@@ -1419,7 +1571,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
       e.stopPropagation();
       var seat = desk.getAttribute("data-desk");
       var line = desk.getAttribute("data-line") || "";
-      openRoom("office", { sub: seat + "번 자리 · " + seatName(seat), line: line });
+      openRoom("office", { sub: seat + "번 자리 · " + seatName(seat), line: line, focus: seat });
       walkTo(desk, 50, 128, line);
       return;
     }
@@ -1428,7 +1580,10 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   });
 
   function seatName(n) {
-    return ({ "1": "피클", "2": "Q&A 매니저", "3": "홍보 디자이너", "4": "영어 튜터", "5": "일정 비서" })[n] || "";
+    for (var i = 0; i < TEAMS.length; i++) {
+      if (TEAMS[i].no === String(n)) return TEAMS[i].name;
+    }
+    return "";
   }
 
   roomsEl.addEventListener("keydown", function (e) {
