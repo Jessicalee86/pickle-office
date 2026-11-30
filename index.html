@@ -461,20 +461,7 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
 }
 .ghost:hover{background:#FBF3E3}
 
-/* words & quiz */
-.words{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.word{
-  text-align:left;background:#FFFDF8;border:1px solid #EBDFC8;border-radius:10px;
-  padding:7px 8px;cursor:pointer;transition:border-color .16s ease, background .16s ease;
-}
-.word:hover{border-color:#D8E6C6;background:#FDFEF9}
-.word b{display:block;font-size:11.5px;color:#43602F;letter-spacing:-.1px}
-.word span{display:block;font-size:10px;color:#9A8B74;margin-top:1px}
-.word em{display:block;font-style:normal;font-size:10.3px;line-height:1.45;color:#7C6C55;margin-top:4px;word-break:break-word}
-.word em i{font-style:normal;color:#B9A88E;letter-spacing:1px}
-.word.done{border-color:#CFE2BC;background:#F5FAEF}
-.word.done b{color:#3B7A22}
-.word.done em b{display:inline;font-size:inherit;color:#3B7A22}
+/* quiz cards */
 .quiz{
   display:block;width:100%;text-align:left;background:#FFFDF8;border:1px solid #EBDFC8;
   border-radius:10px;padding:8px 9px;font-size:11.3px;line-height:1.6;color:#5A4C3B;
@@ -487,6 +474,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
 .quiz .ans{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed #EADFC9;color:#3B7A22;font-weight:700;font-size:11.2px}
 .quiz.done{background:#F5FAEF;border-color:#CFE2BC}
 .quiz.done .ans{display:block}
+.quiz .before{
+  display:block;margin-top:5px;font-size:10.6px;line-height:1.5;color:#A2947E;
+  text-decoration:line-through;text-decoration-color:#DCCDB6;
+}
+.quiz .ans.say{font-weight:600;line-height:1.55;color:#41682C}
 
 /* memo */
 .memo-head{display:flex;align-items:center;gap:6px}
@@ -600,7 +592,6 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   .pill{padding:3px 8px;font-size:10.5px}
   .time{font-size:13.5px;padding:3px 8px}
   .room-tag{font-size:8px}
-  .words{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .character{transition:none!important}
@@ -795,10 +786,10 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
             <div class="doodle welcome">WELCOME</div>
           </div>
 
-          <!-- 4. 사랑방 -->
+          <!-- 4. 브랜드 라운지 -->
           <div class="room r-lounge" data-room="lounge" data-sx="52" data-sy="76"
-               role="button" tabindex="0" aria-label="사랑방 열기">
-            <div class="room-tag"><span>🛋️</span>사랑방</div>
+               role="button" tabindex="0" aria-label="브랜드 라운지 열기">
+            <div class="room-tag"><span>🛋️</span>브랜드 라운지</div>
 
             <div class="f sofa" style="left:46%;top:26%" aria-hidden="true"></div>
             <div class="f sofa v" style="left:23%;top:42%" aria-hidden="true"></div>
@@ -814,11 +805,11 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
             <div class="f plant" style="left:13%;top:14%" aria-hidden="true"></div>
           </div>
 
-          <!-- 5. 놀이공간 -->
+          <!-- 5. 카피·크리에이티브 랩 -->
           <div class="room r-play" data-room="play" data-sx="38" data-sy="74"
-               role="button" tabindex="0" aria-label="놀이공간 열기">
-            <div class="room-tag"><span>🎮</span>놀이공간</div>
-            <div class="doodle play">PLAY</div>
+               role="button" tabindex="0" aria-label="카피·크리에이티브 랩 열기">
+            <div class="room-tag"><span>🎨</span>카피 랩</div>
+            <div class="doodle play">COPY</div>
 
             <div class="f tv duo" style="left:32%;top:18%" aria-hidden="true"><span class="sq1"></span><span class="sq2"></span></div>
             <div class="f console" style="left:31%;top:33%" aria-hidden="true"></div>
@@ -1093,12 +1084,12 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
     "오늘의 수고는 오늘 안에 알아봐 주기로 해요."
   ];
 
-  function memoBlock(key, title) {
+  function memoBlock(key, title, ph) {
     var k = key || "";
     return '' +
       '<div class="card memo">' +
         '<h3>📝 ' + (title || "메모") + ' <span class="save" data-save>' + (LS ? "자동 저장" : "임시 저장") + '</span></h3>' +
-        '<textarea data-memo-key="' + k + '" placeholder="여기에 편하게 적어 두세요."></textarea>' +
+        '<textarea data-memo-key="' + k + '" placeholder="' + (ph || "여기에 편하게 적어 두세요.") + '"></textarea>' +
       '</div>';
   }
 
@@ -1284,70 +1275,85 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
   function loungeBody() {
     return '' +
       '<div class="card">' +
-        '<h3>🏕️ 12월 11일 1박 후보 <span class="tag">11/27 조회</span></h3>' +
-        '<p class="lead">다섯이 함께 5인실 기준이에요. 예약 전에 잔여석과 값을 다시 확인해요.</p>' +
-        '<ul class="trip">' +
-          '<li><b>가평 유명산</b><span>휴양관 5인실 29㎡ · 102,000원</span></li>' +
-          '<li><b>포천 운악산</b><span>연립동 5인실 33㎡ · 106,000원 · 온천 차 14분</span></li>' +
-          '<li><b>양평 산음</b><span>숲속의집 5인실 33㎡ · 106,000원</span></li>' +
-          '<li><b>양주 아세안</b><span>숲속의집 5인실 · 106,000원</span></li>' +
-          '<li><b>춘천 용화산</b><span>연립동 5인실 36㎡ · 106,000원 · 케이블카 차 37분</span></li>' +
+        '<h3>🕯️ 브랜드 톤앤매너 <span class="tag">15년 차 리빙 디렉터</span></h3>' +
+        '<p class="lead">말은 완전 반말로, 담백하게. 자랑보다 장면을 먼저 보여 줘요.</p>' +
+        '<ul class="brief">' +
+          '<li><b>소재와 구성은 사실대로</b> — 100% PE · 버건디 벨벳 리본 포함 · 조명·변환기는 별도</li>' +
+          '<li><b>한 줄에 한 장면</b> — 색, 촉감, 놓였을 때의 거실을 짧게</li>' +
+          '<li><b>배너 말투는 빼기</b> — 느낌표 세 개, "절대 놓치지마", "풀 패키지" 같은 말은 쓰지 않기</li>' +
+          '<li><b>가격·링크는 본문 밖으로</b> — 스레드 본문엔 연출만, 구매처는 댓글로</li>' +
+          '<li><b>안내문은 짧게</b> — 상담 지연·일정 변경은 사실만 담백하게</li>' +
         '</ul>' +
       '</div>' +
       '<div class="card">' +
-        '<h3>🎓 장학금·지원 소식</h3>' +
-        '<p class="lead">고2·중3·초6 학년에 맞는 장학금과 지원 소식은 매일 오전 9시에 정리해 드려요.</p>' +
-        '<p class="mini">궁금한 학교나 재단이 있으면 메모에 적어 두세요. 다음 정리 때 같이 봐요.</p>' +
+        '<h3>🎄 시즌 캠페인 보드 <span class="tag">2026 크리스마스</span></h3>' +
+        '<ul class="trip">' +
+          '<li><b>프리미엄 트리 5차</b><span>11월 30일까지 · 160·190·220cm · 버건디 벨벳 리본 포함</span></li>' +
+          '<li><b>빈티지 엘프 트리</b><span>출시일 조정 중 · 160·190·220cm 준비</span></li>' +
+          '<li><b>자이언트 플라워 데코</b><span>40·60·80cm · 입고 후 순차 출고</span></li>' +
+          '<li><b>무료배송</b><span>7만 원 이상 · 고객센터 평일 13:30~16:30</span></li>' +
+        '</ul>' +
+        '<p class="mini">캠페인은 한 주에 하나씩 — 트리 → 플라워 데코 → 미니트리 순서로.</p>' +
       '</div>' +
-      memoBlock();
+      '<div class="card">' +
+        '<h3>📷 포토리뷰 아이디어 보드</h3>' +
+        '<ul class="brief">' +
+          '<li><b>거실 창가</b> — 낮 빛에 190cm 트리, 리본 색만 살짝 보이게</li>' +
+          '<li><b>저녁 조명</b> — 지네전구 켠 모습을 9:16 세로로</li>' +
+          '<li><b>실주문 포토리뷰</b> — 구매 고객 공간 사진을 이벤트로 모으기</li>' +
+          '<li><b>같은 자리, 다른 높이</b> — 160·190·220cm를 같은 구도로 비교</li>' +
+        '</ul>' +
+        '<p class="mini">리뷰는 지우거나 고치지 않고, 판매자 답글로 대응해요.</p>' +
+      '</div>' +
+      memoBlock("lounge", "브랜드 업무 메모장", "예: 이번 캠페인에 쓸 장면, 리뷰 아이디어");
   }
 
   function playBody() {
-    var words = [
-      { w: "support", m: "응원하다, 지지하다", s: "Good friends always ______ each other." },
-      { w: "encourage", m: "용기를 주다", s: "Her kind words ______ me a lot." },
-      { w: "reliable", m: "믿을 수 있는", s: "We are looking for a ______ delivery service." },
-      { w: "convenient", m: "편리한", s: "Buying tickets online is really ______ ." },
-      { w: "progress", m: "진전, 발전", s: "You are making great ______ in English!" },
-      { w: "notice", m: "알아채다", s: "Did you ______ the small change on the page?" }
+    var tests = [
+      {
+        label: "배너 느낌 빼고 15년 차 디렉터 톤으로 한 줄 쓰기",
+        before: "크리스마스 한정 특가!!! 절대 놓치지 마세요",
+        after: "버건디 벨벳 리본으로 묶은 220cm. 거실 창가에 두면 높이가 딱 맞아."
+      },
+      {
+        label: "제품 설명 대신, 그 자리의 장면을 한 줄",
+        before: "프리미엄 트리 190cm 상품 사진입니다",
+        after: "불 끄고 지네전구만 켜 봤어. 생각보다 훨씬 따뜻해."
+      },
+      {
+        label: "스레드 첫 줄 — 가격 없이 궁금하게",
+        before: "지금 구매하면 무료배송! 링크는 프로필에",
+        after: "요즘 거실에 두는 트리, 크기보다 색이 먼저 보이더라."
+      },
+      {
+        label: "구성은 과장 없이 사실대로",
+        before: "풀 패키지로 다 드립니다",
+        after: "리본까지 포함이야. 조명이랑 변환기는 따로 챙기면 돼."
+      }
     ];
-    var wordHtml = words.map(function (it) {
-      return '<button class="word" type="button" data-a="' + it.w + '" data-sentence="' + it.s + '">' +
-        '<b>' + it.w + '</b><span>' + it.m + '</span>' +
-        '<em>' + it.s.replace("______", "<i>______</i>") + '</em>' +
+    var testHtml = tests.map(function (t, i) {
+      return '<button class="quiz" type="button" data-a="' + (i + 1) + '">' +
+        '<b>' + (i + 1) + '.</b> ' + t.label +
+        '<span class="before">' + t.before + '</span>' +
+        '<span class="ans say">' + t.after + '</span>' +
       '</button>';
     }).join("");
 
     return '' +
       '<div class="card">' +
-        '<h3>🔤 오늘의 영단어 <span class="tag">Day 5 · 6개</span></h3>' +
-        '<p class="lead">단어를 먼저 읽고, 문장을 눌러 빈칸을 확인해 보세요.</p>' +
-        '<div class="words">' + wordHtml + '</div>' +
+        '<h3>✏️ 카피 테스트 카드 <span class="tag">눌러서 예시 보기</span></h3>' +
+        '<p class="lead">카드를 누르면, 그 문장을 디렉터 톤으로 바꿔 쓴 예시가 나와요. 취소선은 지울 문장이에요.</p>' +
+        testHtml +
       '</div>' +
-      '<div class="card">' +
-        '<h3>✏️ 문법 미니 퀴즈</h3>' +
-        '<button class="quiz" type="button" data-a="because it rained / because of the rain">' +
-          '<b>1.</b> 비가 와서 늦었어요. <u>because? because of?</u>' +
-          '<span class="ans">because it rained (문장) · because of the rain (명사)</span>' +
-        '</button>' +
-        '<button class="quiz" type="button" data-a="My goal is to wake up at 7.">' +
-          '<b>2.</b> 내 목표는 7시에 <u>일어나는 것</u>이에요.' +
-          '<span class="ans">My goal is <b>to wake up</b> at 7.</span>' +
-        '</button>' +
-        '<button class="quiz" type="button" data-a="I usually start work at 8:30.">' +
-          '<b>3.</b> 나는 <u>보통</u> 8시 반에 일을 시작해요.' +
-          '<span class="ans">I <b>usually</b> start work at 8:30.</span>' +
-        '</button>' +
-      '</div>' +
-      memoBlock();
+      memoBlock("play", "신상품 네이밍·연출 메모장", "예: 상품 이름 후보, 촬영 소품·배경 아이디어");
   }
 
   var ROOMS = {
     office: { emoji: "🖥️", name: "오픈형 사무실", sub: "실무 5개 팀이 모인 본진", line: "우리 실무실이에요!", body: officeBody, sx: 19, sy: 37 },
     meeting: { emoji: "🗣️", name: "다용도 회의실", sub: "업무 브리핑은 여기서", line: "회의실이에요. 오늘 안건 볼까요?", body: meetingBody, sx: 46, sy: 70 },
     cafe: { emoji: "☕", name: "셀프카페", sub: "한 잔 마시고 다시", line: "커피 한 잔 하고 가요!", body: cafeBody, sx: 44, sy: 62 },
-    lounge: { emoji: "🛋️", name: "사랑방", sub: "가족 이야기와 느긋한 계획", line: "여기서는 마음이 느긋해져요.", body: loungeBody, sx: 52, sy: 76 },
-    play: { emoji: "🎮", name: "놀이공간", sub: "영단어랑 문법 한 판", line: "오늘 단어, 한번 맞혀 볼까요?", body: playBody, sx: 38, sy: 74 }
+    lounge: { emoji: "🛋️", name: "브랜드 라운지", sub: "브랜드 톤과 캠페인 보드", line: "브랜드 이야기는 여기서 정리해요.", body: loungeBody, sx: 52, sy: 76 },
+    play: { emoji: "🎨", name: "카피·크리에이티브 랩", sub: "스레드·인스타 카피 실험", line: "오늘 카피 한 줄, 같이 다듬어 볼까요?", body: playBody, sx: 38, sy: 74 }
   };
 
   /* ---------- 패널 ---------- */
@@ -1487,17 +1493,6 @@ button:focus-visible,[role="button"]:focus-visible{outline:2.5px solid #8FC46B;o
       var did = del.getAttribute("data-del");
       store.todos = store.todos.filter(function (x) { return x.id !== did; });
       saveStore(); renderTodos(); return;
-    }
-
-    var word = t.closest(".word");
-    if (word) {
-      if (word.classList.contains("done")) return;
-      word.classList.add("done");
-      var ans = word.getAttribute("data-a");
-      var em = word.querySelector("em");
-      var sent = word.getAttribute("data-sentence") || "";
-      if (em) em.innerHTML = escapeHtml(sent).replace("______", "<b>" + escapeHtml(ans) + "</b>");
-      return;
     }
 
     var quiz = t.closest(".quiz");
